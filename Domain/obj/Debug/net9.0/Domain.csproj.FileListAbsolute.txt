@@ -1,0 +1,11 @@
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\bin\Debug\net9.0\Domain.deps.json
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\bin\Debug\net9.0\Domain.dll
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\bin\Debug\net9.0\Domain.pdb
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\obj\Debug\net9.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\obj\Debug\net9.0\Domain.AssemblyInfoInputs.cache
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\obj\Debug\net9.0\Domain.AssemblyInfo.cs
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\obj\Debug\net9.0\Domain.csproj.CoreCompileInputs.cache
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\obj\Debug\net9.0\Domain.dll
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\obj\Debug\net9.0\refint\Domain.dll
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\obj\Debug\net9.0\Domain.pdb
+C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Domain\obj\Debug\net9.0\ref\Domain.dll
