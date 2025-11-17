@@ -1,0 +1,21 @@
+﻿<CascadingAuthenticationState>
+    <Router AppAssembly="@typeof(Program).Assembly">
+        <Found Context="routeData">
+            <RouteView RouteData="@routeData" DefaultLayout="@typeof(Components.Layout.MainLayout)" />
+            <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+        </Found>
+        <NotFound>
+            <PageTitle>404 - No encontrado</PageTitle>
+            <LayoutView Layout="@typeof(Components.Layout.MainLayout)">
+                <MudContainer Class="mt-4">
+                    <MudAlert Severity="Severity.Warning">
+                        Página no encontrada
+                    </MudAlert>
+                    <MudButton Href="/" Variant="Variant.Filled" Color="Color.Primary" Class="mt-2">
+                        Volver al inicio
+                    </MudButton>
+                </MudContainer>
+            </LayoutView>
+        </NotFound>
+    </Router>
+</CascadingAuthenticationState>

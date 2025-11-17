@@ -1,0 +1,10 @@
+/* _content/Wep/Components/Layout/EmptyLayout.razor.rz.scp.css */
+.empty-layout[b-u6n1qdctnu] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+/* _content/Wep/Components/Layout/MainLayout.razor.rz.scp.css */
+/* _content/Wep/Components/Layout/NavMenu.razor.rz.scp.css */

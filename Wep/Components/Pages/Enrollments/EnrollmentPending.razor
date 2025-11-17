@@ -1,0 +1,180 @@
+﻿@page "/enrollments/pending"
+@using Wep.Components.Shared
+@rendermode InteractiveServer
+@inject IEnrollmentService EnrollmentService
+@inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>Matrículas Pendientes</PageTitle>
+
+<AuthorizeView Roles="Administrator">
+    <Authorized>
+        <MudText Typo="Typo.h4" Class="mb-4">Matrículas Pendientes de Revisión</MudText>
+
+        @if (isLoading)
+        {
+            <LoadingSpinner />
+        }
+        else if (enrollments.Any())
+        {
+            <MudText Typo="Typo.body1" Class="mb-3">
+                Hay <strong>@enrollments.Count</strong> matrículas esperando revisión
+            </MudText>
+
+            <MudTable Items="@enrollments" Hover="true" Striped="true" Dense="true">
+                <HeaderContent>
+                    <MudTh>Fecha</MudTh>
+                    <MudTh>Grado</MudTh>
+                    <MudTh>Sección</MudTh>
+                    <MudTh>Tipo</MudTh>
+                    <MudTh>Acciones</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="Fecha">@context.EnrollmentDate.ToShortDateString()</MudTd>
+                    <MudTd DataLabel="Grado">@GetGradeText(context.Grade)</MudTd>
+                    <MudTd DataLabel="Sección">@context.Section</MudTd>
+                    <MudTd DataLabel="Tipo">@GetEnrollmentTypeText(context.EnrollmentType)</MudTd>
+                    <MudTd>
+                        <MudButtonGroup Variant="Variant.Filled" Size="Size.Small">
+                            <MudButton 
+                                Color="Color.Primary"
+                                OnClick="@(() => Navigation.NavigateTo($"/enrollments/{context.Id}"))">
+                                Revisar
+                            </MudButton>
+                            <MudButton 
+                                Color="Color.Success"
+                                OnClick="@(() => ApproveEnrollment(context.Id))">
+                                Aprobar
+                            </MudButton>
+                            <MudButton 
+                                Color="Color.Error"
+                                OnClick="@(() => OpenRejectDialog(context.Id))">
+                                Rechazar
+                            </MudButton>
+                        </MudButtonGroup>
+                    </MudTd>
+                </RowTemplate>
+            </MudTable>
+        }
+        else
+        {
+            <MudAlert Severity="Severity.Success">
+                No hay matrículas pendientes de revisión
+            </MudAlert>
+        }
+    </Authorized>
+    <NotAuthorized>
+        <MudAlert Severity="Severity.Error">No tienes permisos para acceder a esta página</MudAlert>
+    </NotAuthorized>
+</AuthorizeView>
+
+<ConfirmDialog @ref="confirmDialog" />
+
+@code {
+    private List<EnrollmentDto> enrollments = new();
+    private bool isLoading = true;
+    private ConfirmDialog confirmDialog = default!;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            if (authState.User.Identity?.IsAuthenticated != true)
+            {
+                Navigation.NavigateTo("/login", forceLoad: true);
+            }
+            else if (!authState.User.IsInRole("Administrator"))
+            {
+                Navigation.NavigateTo("/", forceLoad: true);
+            }
+            else
+            {
+                await LoadPendingEnrollments();
+                StateHasChanged();
+            }
+        }
+    }
+
+    private async Task LoadPendingEnrollments()
+    {
+        isLoading = true;
+        try
+        {
+            enrollments = await EnrollmentService.GetPendingAsync();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task ApproveEnrollment(Guid id)
+    {
+        var confirmed = await confirmDialog.Show(
+            "Aprobar Matrícula",
+            "¿Estás seguro de que deseas aprobar esta matrícula?",
+            "Aprobar",
+            Color.Success);
+
+        if (confirmed)
+        {
+            var result = await EnrollmentService.ApproveAsync(id);
+            if (result)
+            {
+                Snackbar.Add("Matrícula aprobada", Severity.Success);
+                await LoadPendingEnrollments();
+            }
+            else
+            {
+                Snackbar.Add("Error al aprobar", Severity.Error);
+            }
+        }
+    }
+
+    private async Task OpenRejectDialog(Guid id)
+    {
+        var confirmed = await confirmDialog.Show(
+            "Rechazar Matrícula",
+            "¿Estás seguro de que deseas rechazar esta matrícula? Esta acción no se puede deshacer.",
+            "Rechazar",
+            Color.Error);
+
+        if (confirmed)
+        {
+            var result = await EnrollmentService.RejectAsync(id, "Documentos incompletos");
+            if (result)
+            {
+                Snackbar.Add("Matrícula rechazada", Severity.Warning);
+                await LoadPendingEnrollments();
+            }
+            else
+            {
+                Snackbar.Add("Error al rechazar", Severity.Error);
+            }
+        }
+    }
+
+    private string GetEnrollmentTypeText(string type) => type switch
+    {
+        "New" => "Nueva",
+        "Transfer" => "Traslado",
+        "Renewal" => "Renovación",
+        _ => type
+    };
+
+    private string GetGradeText(string grade) => grade switch
+    {
+        "First" => "Primero",
+        "Second" => "Segundo",
+        "Third" => "Tercero",
+        "Fourth" => "Cuarto",
+        "Fifth" => "Quinto",
+        _ => grade
+    };
+}

@@ -12,7 +12,7 @@ public class MappingProfile : Profile
         CreateMap<User, UserDto>()
             .ForMember(dest => dest.Dni, opt => opt.MapFrom(src => src.Dni))
             .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Email))
-            .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Phone != null ? src.Phone : null))
+            .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Phone))
             .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
             .ForMember(dest => dest.Role, opt => opt.MapFrom(src => src.Role.ToString()));
 

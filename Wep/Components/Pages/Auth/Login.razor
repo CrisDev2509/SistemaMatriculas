@@ -1,0 +1,118 @@
+﻿@page "/login"
+@layout EmptyLayout
+@rendermode InteractiveServer
+@inject IAuthService AuthService
+@inject AuthenticationStateProvider AuthStateProvider
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="d-flex align-center justify-center" Style="min-height: 100vh;">
+    <MudPaper Elevation="3" Class="pa-8" Style="width: 100%; max-width: 450px;">
+        <MudText Typo="Typo.h4" Align="Align.Center" GutterBottom="true">
+            Sistema de Matrículas
+        </MudText>
+        <MudText Typo="Typo.body1" Align="Align.Center" Class="mb-6">
+            Inicia sesión para continuar
+        </MudText>
+
+        <EditForm Model="@loginModel" OnValidSubmit="@HandleLogin">
+            <DataAnnotationsValidator />
+            
+            <MudTextField 
+                @bind-Value="loginModel.Username"
+                Label="Usuario"
+                Variant="Variant.Outlined"
+                Margin="Margin.Dense"
+                Required="true"
+                For="@(() => loginModel.Username)"
+                Class="mb-4" />
+
+            <MudTextField 
+                @bind-Value="loginModel.Password"
+                Label="Contraseña"
+                Variant="Variant.Outlined"
+                Margin="Margin.Dense"
+                InputType="InputType.Password"
+                Required="true"
+                For="@(() => loginModel.Password)"
+                Class="mb-4" />
+
+            <MudCheckBox 
+                @bind-Value="loginModel.RememberMe"
+                Label="Recordarme"
+                Color="Color.Primary"
+                Class="mb-4" />
+
+            <MudButton 
+                ButtonType="ButtonType.Submit"
+                Variant="Variant.Filled"
+                Color="Color.Primary"
+                FullWidth="true"
+                Size="Size.Large"
+                Disabled="@isLoading">
+                @if (isLoading)
+                {
+                    <MudProgressCircular Size="Size.Small" Indeterminate="true" />
+                    <MudText Class="ml-2">Iniciando sesión...</MudText>
+                }
+                else
+                {
+                    <MudText>Iniciar Sesión</MudText>
+                }
+            </MudButton>
+        </EditForm>
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <MudAlert Severity="Severity.Error" Class="mt-4">
+                @errorMessage
+            </MudAlert>
+        }
+
+        <MudDivider Class="my-4" />
+
+        <MudText Typo="Typo.body2" Align="Align.Center" Color="Color.Secondary">
+            Usuarios de prueba:<br />
+            <strong>admin</strong> / Admin123!<br />
+            <strong>jperez</strong> / Rep123!
+        </MudText>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private LoginModel loginModel = new();
+    private bool isLoading = false;
+    private string? errorMessage;
+
+    private async Task HandleLogin()
+    {
+        isLoading = true;
+        errorMessage = null;
+
+        try
+        {
+            var response = await AuthService.LoginAsync(loginModel);
+
+            if (response != null)
+            {
+                Snackbar.Add("Inicio de sesión exitoso", Severity.Success);
+                Navigation.NavigateTo("/", forceLoad: true);
+            }
+            else
+            {
+                errorMessage = "Usuario o contraseña incorrectos";
+                Snackbar.Add("Error al iniciar sesión", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Error al conectar con el servidor";
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            Console.WriteLine($"Login exception: {ex}");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

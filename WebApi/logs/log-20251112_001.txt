@@ -1,0 +1,196 @@
+2025-11-12 13:57:31.386 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 13:57:31.706 -05:00 [ERR] Hosting failed to start
+System.IO.IOException: Failed to bind to address http://127.0.0.1:5141: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Solo se permite un uso de cada dirección de socket (protocolo/dirección de red/puerto)
+ ---> System.Net.Sockets.SocketException (10048): Solo se permite un uso de cada dirección de socket (protocolo/dirección de red/puerto)
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2025-11-12 13:58:09.745 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 13:58:09.995 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 13:58:10.000 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 13:58:10.002 -05:00 [INF] Hosting environment: Development
+2025-11-12 13:58:10.004 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 13:58:28.702 -05:00 [INF] Application is shutting down...
+2025-11-12 14:00:30.104 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 14:00:30.377 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 14:00:30.454 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 14:00:30.456 -05:00 [INF] Hosting environment: Development
+2025-11-12 14:00:30.558 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 14:02:57.063 -05:00 [INF] Application is shutting down...
+2025-11-12 14:03:33.779 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 14:03:34.091 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 14:03:34.096 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 14:03:34.098 -05:00 [INF] Hosting environment: Development
+2025-11-12 14:03:34.101 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 14:05:30.588 -05:00 [INF] Application is shutting down...
+2025-11-12 14:05:48.755 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 14:05:49.020 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 14:05:49.025 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 14:05:49.027 -05:00 [INF] Hosting environment: Development
+2025-11-12 14:05:49.030 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 14:07:02.228 -05:00 [INF] Application is shutting down...
+2025-11-12 14:07:10.040 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 14:07:10.231 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 14:07:10.236 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 14:07:10.239 -05:00 [INF] Hosting environment: Development
+2025-11-12 14:07:10.241 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 14:08:01.094 -05:00 [INF] Application is shutting down...
+2025-11-12 15:15:12.891 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 15:15:13.139 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 15:15:13.142 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 15:15:13.144 -05:00 [INF] Hosting environment: Development
+2025-11-12 15:15:13.145 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 15:29:20.715 -05:00 [INF] Application is shutting down...
+2025-11-12 15:31:10.711 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 15:31:10.923 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 15:31:10.927 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 15:31:10.928 -05:00 [INF] Hosting environment: Development
+2025-11-12 15:31:10.930 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 15:31:13.048 -05:00 [INF] Application is shutting down...
+2025-11-12 15:31:26.936 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 15:31:27.267 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 15:31:27.511 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 15:31:27.513 -05:00 [INF] Hosting environment: Development
+2025-11-12 15:31:27.514 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 15:31:38.011 -05:00 [INF] Application is shutting down...
+2025-11-12 15:32:37.828 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 15:32:38.164 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 15:32:38.170 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 15:32:38.187 -05:00 [INF] Hosting environment: Development
+2025-11-12 15:32:38.190 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 15:36:58.742 -05:00 [INF] Application is shutting down...
+2025-11-12 15:37:06.965 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 15:37:07.233 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 15:37:07.238 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 15:37:07.241 -05:00 [INF] Hosting environment: Development
+2025-11-12 15:37:07.243 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 15:39:13.170 -05:00 [INF] Application is shutting down...
+2025-11-12 16:00:39.253 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:00:39.794 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:00:39.908 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:00:39.911 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:00:39.913 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:02:19.221 -05:00 [INF] Application is shutting down...
+2025-11-12 16:02:53.794 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:02:54.207 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:02:54.212 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:02:54.214 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:02:54.217 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:04:55.712 -05:00 [INF] Application is shutting down...
+2025-11-12 16:15:37.298 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:15:37.635 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:15:37.649 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:15:37.656 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:15:37.657 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:28:18.297 -05:00 [INF] Application is shutting down...
+2025-11-12 16:28:26.186 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:28:26.395 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:28:26.398 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:28:26.400 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:28:26.402 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:28:31.830 -05:00 [INF] Application is shutting down...
+2025-11-12 16:28:43.454 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:28:43.770 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:28:43.774 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:28:43.775 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:28:43.777 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:31:41.021 -05:00 [INF] Application is shutting down...
+2025-11-12 16:32:18.362 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:32:18.601 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:32:18.606 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:32:18.608 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:32:18.610 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:32:36.703 -05:00 [INF] Application is shutting down...
+2025-11-12 16:34:54.580 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:34:54.838 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:34:54.843 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:34:54.845 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:34:54.848 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:35:44.311 -05:00 [INF] Incoming request: GET /swagger/index.html from ::1
+2025-11-12 16:35:44.457 -05:00 [INF] Completed request: GET /swagger/index.html - Status: 200 - Duration: 156.5125ms
+2025-11-12 16:35:44.776 -05:00 [INF] Incoming request: GET /swagger/v1/swagger.json from ::1
+2025-11-12 16:35:45.124 -05:00 [INF] Completed request: GET /swagger/v1/swagger.json - Status: 200 - Duration: 347.4727ms
+2025-11-12 16:40:55.725 -05:00 [INF] Application is shutting down...
+2025-11-12 16:42:13.342 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:45:53.405 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:45:53.604 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:45:53.607 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:45:53.609 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:45:53.610 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:48:43.896 -05:00 [INF] Application is shutting down...
+2025-11-12 16:48:52.113 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:48:52.369 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:48:52.374 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:48:52.376 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:48:52.378 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:48:56.144 -05:00 [INF] Incoming request: GET /swagger/index.html from ::1
+2025-11-12 16:48:56.296 -05:00 [INF] Completed request: GET /swagger/index.html - Status: 200 - Duration: 164.5495ms
+2025-11-12 16:48:56.732 -05:00 [INF] Incoming request: GET /swagger/v1/swagger.json from ::1
+2025-11-12 16:48:56.959 -05:00 [INF] Completed request: GET /swagger/v1/swagger.json - Status: 200 - Duration: 227.0535ms
+2025-11-12 16:51:58.652 -05:00 [INF] Application is shutting down...
+2025-11-12 16:52:49.497 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:52:49.752 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:52:49.757 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:52:49.760 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:52:49.763 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:52:50.838 -05:00 [INF] Incoming request: GET /swagger/index.html from 127.0.0.1
+2025-11-12 16:52:50.967 -05:00 [INF] Completed request: GET /swagger/index.html - Status: 200 - Duration: 135.9537ms
+2025-11-12 16:52:51.374 -05:00 [INF] Incoming request: GET /swagger/v1/swagger.json from 127.0.0.1
+2025-11-12 16:52:51.590 -05:00 [INF] Completed request: GET /swagger/v1/swagger.json - Status: 200 - Duration: 216.6713ms
+2025-11-12 16:55:09.456 -05:00 [INF] Application is shutting down...
+2025-11-12 16:57:05.409 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 16:57:05.763 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 16:57:05.771 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 16:57:05.774 -05:00 [INF] Hosting environment: Development
+2025-11-12 16:57:05.778 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 16:57:58.060 -05:00 [INF] Incoming request: GET /swagger/index.html from ::1
+2025-11-12 16:57:58.173 -05:00 [INF] Completed request: GET /swagger/index.html - Status: 200 - Duration: 123.5487ms
+2025-11-12 16:57:58.559 -05:00 [INF] Incoming request: GET /swagger/v1/swagger.json from ::1
+2025-11-12 16:57:58.754 -05:00 [INF] Completed request: GET /swagger/v1/swagger.json - Status: 200 - Duration: 194.5239ms
+2025-11-12 17:02:52.015 -05:00 [INF] Application is shutting down...
+2025-11-12 17:03:00.282 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 17:03:00.526 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 17:03:00.531 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 17:03:00.534 -05:00 [INF] Hosting environment: Development
+2025-11-12 17:03:00.536 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 17:03:38.786 -05:00 [INF] Application is shutting down...
+2025-11-12 17:05:27.093 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 17:05:27.544 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 17:05:27.549 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 17:05:27.551 -05:00 [INF] Hosting environment: Development
+2025-11-12 17:05:27.554 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 17:37:26.648 -05:00 [INF] Application is shutting down...
+2025-11-12 18:06:26.095 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 18:06:26.366 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 18:06:26.371 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 18:06:26.373 -05:00 [INF] Hosting environment: Development
+2025-11-12 18:06:26.376 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-12 18:06:54.040 -05:00 [INF] Incoming request: GET /swagger/index.html from ::1
+2025-11-12 18:06:54.255 -05:00 [INF] Completed request: GET /swagger/index.html - Status: 200 - Duration: 254.9532ms
+2025-11-12 18:06:54.862 -05:00 [INF] Incoming request: GET /swagger/v1/swagger.json from ::1
+2025-11-12 18:06:55.283 -05:00 [INF] Completed request: GET /swagger/v1/swagger.json - Status: 200 - Duration: 421.1473ms
+2025-11-12 18:47:50.475 -05:00 [INF] Application is shutting down...
+2025-11-12 22:38:19.081 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-12 22:38:19.449 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-12 22:38:19.454 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-12 22:38:19.457 -05:00 [INF] Hosting environment: Development
+2025-11-12 22:38:19.460 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi

@@ -1,0 +1,139 @@
+﻿@rendermode InteractiveServer
+@inject IEnrollmentService EnrollmentService
+@inject ISnackbar Snackbar
+
+<PageTitle>Dashboard - Administrador</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Dashboard Administrativo</MudText>
+
+@if (isLoading)
+{
+    <MudProgressCircular Indeterminate="true" />
+}
+else if (statistics != null)
+{
+    <MudGrid>
+        <MudItem xs="12" sm="6" md="3">
+            <MudCard Elevation="3">
+                <MudCardContent>
+                    <MudText Typo="Typo.h3" Color="Color.Primary">@statistics.TotalEnrollments</MudText>
+                    <MudText Typo="Typo.body1">Total Matrículas</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="3">
+            <MudCard Elevation="3">
+                <MudCardContent>
+                    <MudText Typo="Typo.h3" Color="Color.Warning">@statistics.UnderReviewEnrollments</MudText>
+                    <MudText Typo="Typo.body1">En Revisión</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="3">
+            <MudCard Elevation="3">
+                <MudCardContent>
+                    <MudText Typo="Typo.h3" Color="Color.Success">@statistics.ApprovedEnrollments</MudText>
+                    <MudText Typo="Typo.body1">Aprobadas</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="3">
+            <MudCard Elevation="3">
+                <MudCardContent>
+                    <MudText Typo="Typo.h3" Color="Color.Error">@statistics.RejectedEnrollments</MudText>
+                    <MudText Typo="Typo.body1">Rechazadas</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" md="6">
+            <MudCard Elevation="3">
+                <MudCardHeader>
+                    <CardHeaderContent>
+                        <MudText Typo="Typo.h6">Pagos</MudText>
+                    </CardHeaderContent>
+                </MudCardHeader>
+                <MudCardContent>
+                    <MudText Typo="Typo.h4" Color="Color.Success">
+                        S/ @statistics.TotalPaymentsAmount.ToString("N2")
+                    </MudText>
+                    <MudText Typo="Typo.body2" Class="mt-2">
+                        @statistics.PaidPayments pagos completados
+                    </MudText>
+                    <MudText Typo="Typo.body2">
+                        @statistics.PendingPayments pagos pendientes
+                    </MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" md="6">
+            <MudCard Elevation="3">
+                <MudCardHeader>
+                    <CardHeaderContent>
+                        <MudText Typo="Typo.h6">Acciones Rápidas</MudText>
+                    </CardHeaderContent>
+                </MudCardHeader>
+                <MudCardContent>
+                    <MudButton 
+                        Variant="Variant.Filled" 
+                        Color="Color.Primary" 
+                        FullWidth="true"
+                        Class="mb-2"
+                        Href="/enrollments/pending">
+                        Ver Matrículas Pendientes
+                    </MudButton>
+                    <MudButton 
+                        Variant="Variant.Filled" 
+                        Color="Color.Secondary" 
+                        FullWidth="true"
+                        Class="mb-2"
+                        Href="/enrollments">
+                        Todas las Matrículas
+                    </MudButton>
+                    <MudButton 
+                        Variant="Variant.Outlined" 
+                        Color="Color.Primary" 
+                        FullWidth="true"
+                        Href="/students">
+                        Ver Estudiantes
+                    </MudButton>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+    </MudGrid>
+}
+else
+{
+    <MudAlert Severity="Severity.Error">Error al cargar las estadísticas</MudAlert>
+}
+
+@code {
+    private Models.Enrollment.EnrollmentStatisticsDto? statistics;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStatistics();
+    }
+
+    private async Task LoadStatistics()
+    {
+        isLoading = true;
+        try
+        {
+            statistics = await EnrollmentService.GetStatisticsAsync();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error al cargar estadísticas: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

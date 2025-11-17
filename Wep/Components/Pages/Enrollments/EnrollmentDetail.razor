@@ -1,0 +1,261 @@
+@page "/enrollments/{Id:guid}"
+@rendermode InteractiveServer
+@inject IEnrollmentService EnrollmentService
+@inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+
+<PageTitle>Detalle de Matrícula</PageTitle>
+
+@if (isLoading)
+{
+    <MudProgressCircular Indeterminate="true" />
+}
+else if (enrollment != null)
+{
+    <MudText Typo="Typo.h4" Class="mb-4">Detalle de Matrícula</MudText>
+
+    <MudGrid>
+        <MudItem xs="12" md="8">
+            <MudPaper Class="pa-4" Elevation="3">
+                <MudText Typo="Typo.h6" Class="mb-3">Información General</MudText>
+                
+                <MudGrid>
+                    <MudItem xs="12" md="6">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">ID</MudText>
+                        <MudText Typo="Typo.body1">@enrollment.Id</MudText>
+                    </MudItem>
+                    <MudItem xs="12" md="6">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Fecha</MudText>
+                        <MudText Typo="Typo.body1">@enrollment.EnrollmentDate.ToShortDateString()</MudText>
+                    </MudItem>
+                    <MudItem xs="12" md="6">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Tipo</MudText>
+                        <MudText Typo="Typo.body1">@enrollment.EnrollmentType</MudText>
+                    </MudItem>
+                    <MudItem xs="12" md="6">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Estado</MudText>
+                        <MudChip T="string" Color="@GetStateColor(enrollment.EnrollmentState)">
+                            @GetStateText(enrollment.EnrollmentState)
+                        </MudChip>
+                    </MudItem>
+                    <MudItem xs="12" md="6">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Grado</MudText>
+                        <MudText Typo="Typo.body1">@enrollment.Grade</MudText>
+                    </MudItem>
+                    <MudItem xs="12" md="6">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Sección</MudText>
+                        <MudText Typo="Typo.body1">@enrollment.Section</MudText>
+                    </MudItem>
+                </MudGrid>
+
+                <MudDivider Class="my-4" />
+
+                <MudText Typo="Typo.h6" Class="mb-3">Documentos Adjuntos</MudText>
+                @if (enrollment.Documents.Any())
+                {
+                    <MudList T="string">
+                        @foreach (var doc in enrollment.Documents)
+                        {
+                            <MudListItem T="string">
+                                <MudText>@doc.Name (@doc.Type)</MudText>
+                                <MudButton 
+                                    Variant="Variant.Text" 
+                                    Color="Color.Primary" 
+                                    Size="Size.Small"
+                                    Href="@doc.Url"
+                                    Target="_blank">
+                                    Descargar
+                                </MudButton>
+                            </MudListItem>
+                        }
+                    </MudList>
+                }
+                else
+                {
+                    <MudAlert Severity="Severity.Info">No hay documentos adjuntos</MudAlert>
+                }
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" md="4">
+            <MudPaper Class="pa-4" Elevation="3">
+                <MudText Typo="Typo.h6" Class="mb-3">Pago</MudText>
+                
+                @if (enrollment.Payment != null)
+                {
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">Monto</MudText>
+                    <MudText Typo="Typo.h5" Color="Color.Success" Class="mb-2">
+                        S/ @enrollment.Payment.Amount.ToString("N2")
+                    </MudText>
+                    
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">Estado</MudText>
+                    <MudChip T="string" Color="@(enrollment.Payment.PaymentState == "Paid" ? Color.Success : Color.Warning)" Class="mb-2">
+                        @enrollment.Payment.PaymentState
+                    </MudChip>
+                    
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">Método</MudText>
+                    <MudText Typo="Typo.body1" Class="mb-2">@enrollment.Payment.PaymentMethod</MudText>
+                    
+                    @if (enrollment.Payment.PaymentDate.HasValue)
+                    {
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Fecha de Pago</MudText>
+                        <MudText Typo="Typo.body1">@enrollment.Payment.PaymentDate.Value.ToShortDateString()</MudText>
+                    }
+                }
+                else
+                {
+                    <MudAlert Severity="Severity.Warning">Sin pago asignado</MudAlert>
+                }
+            </MudPaper>
+
+            <AuthorizeView Roles="Administrator">
+                <MudPaper Class="pa-4 mt-4" Elevation="3">
+                    <MudText Typo="Typo.h6" Class="mb-3">Acciones</MudText>
+                    
+                    @if (enrollment.EnrollmentState == "UnderReview")
+                    {
+                        <MudButton 
+                            Variant="Variant.Filled" 
+                            Color="Color.Success" 
+                            FullWidth="true"
+                            Class="mb-2"
+                            OnClick="@ApproveEnrollment">
+                            Aprobar Matrícula
+                        </MudButton>
+                        <MudButton 
+                            Variant="Variant.Filled" 
+                            Color="Color.Error" 
+                            FullWidth="true"
+                            OnClick="@RejectEnrollment">
+                            Rechazar Matrícula
+                        </MudButton>
+                    }
+                    else
+                    {
+                        <MudAlert Severity="Severity.Info">
+                            Estado: @GetStateText(enrollment.EnrollmentState)
+                        </MudAlert>
+                    }
+                </MudPaper>
+            </AuthorizeView>
+
+            <AuthorizeView Roles="Representative">
+                @if (enrollment.EnrollmentState == "Pending")
+                {
+                    <MudPaper Class="pa-4 mt-4" Elevation="3">
+                        <MudButton 
+                            Variant="Variant.Filled" 
+                            Color="Color.Primary" 
+                            FullWidth="true"
+                            OnClick="@SubmitForReview">
+                            Enviar a Revisión
+                        </MudButton>
+                    </MudPaper>
+                }
+            </AuthorizeView>
+        </MudItem>
+    </MudGrid>
+
+    <MudButton 
+        Variant="Variant.Text" 
+        Color="Color.Default" 
+        StartIcon="@Icons.Material.Filled.ArrowBack"
+        Class="mt-4"
+        OnClick="@(() => Navigation.NavigateTo("/enrollments"))">
+        Volver
+    </MudButton>
+}
+else
+{
+    <MudAlert Severity="Severity.Error">No se encontró la matrícula</MudAlert>
+}
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    private EnrollmentDetailDto? enrollment;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadEnrollment();
+    }
+
+    private async Task LoadEnrollment()
+    {
+        isLoading = true;
+        try
+        {
+            enrollment = await EnrollmentService.GetByIdAsync(Id);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task ApproveEnrollment()
+    {
+        var result = await EnrollmentService.ApproveAsync(Id);
+        if (result)
+        {
+            Snackbar.Add("Matrícula aprobada", Severity.Success);
+            await LoadEnrollment();
+        }
+        else
+        {
+            Snackbar.Add("Error al aprobar", Severity.Error);
+        }
+    }
+
+    private async Task RejectEnrollment()
+    {
+        var result = await EnrollmentService.RejectAsync(Id, "Documentos incompletos");
+        if (result)
+        {
+            Snackbar.Add("Matrícula rechazada", Severity.Warning);
+            await LoadEnrollment();
+        }
+        else
+        {
+            Snackbar.Add("Error al rechazar", Severity.Error);
+        }
+    }
+
+    private async Task SubmitForReview()
+    {
+        var result = await EnrollmentService.SubmitForReviewAsync(Id);
+        if (result)
+        {
+            Snackbar.Add("Matrícula enviada a revisión", Severity.Success);
+            await LoadEnrollment();
+        }
+        else
+        {
+            Snackbar.Add("Error al enviar", Severity.Error);
+        }
+    }
+
+    private Color GetStateColor(string state) => state switch
+    {
+        "Pending" => Color.Default,
+        "UnderReview" => Color.Warning,
+        "Approved" => Color.Success,
+        "Rejected" => Color.Error,
+        _ => Color.Default
+    };
+
+    private string GetStateText(string state) => state switch
+    {
+        "Pending" => "Pendiente",
+        "UnderReview" => "En Revisión",
+        "Approved" => "Aprobada",
+        "Rejected" => "Rechazada",
+        _ => state
+    };
+}

@@ -1,0 +1,117 @@
+@rendermode InteractiveServer
+@inject IDocumentService DocumentService
+@inject ISnackbar Snackbar
+
+<MudFileUpload T="IBrowserFile" FilesChanged="HandleFileSelected" Accept=".pdf,.jpg,.jpeg,.png">
+    <ButtonTemplate>
+        <MudButton HtmlTag="label"
+                   Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.CloudUpload"
+                   for="@context">
+            Seleccionar Archivo
+        </MudButton>
+    </ButtonTemplate>
+</MudFileUpload>
+
+@if (selectedFile != null)
+{
+    <MudText Class="mt-2">
+        Archivo seleccionado: <strong>@selectedFile.Name</strong> (@FormatFileSize(selectedFile.Size))
+    </MudText>
+}
+
+<MudSelect @bind-Value="documentType" Label="Tipo de Documento" Variant="Variant.Outlined" Class="mt-4">
+    <MudSelectItem Value="@("BirthCertificate")">Acta de Nacimiento</MudSelectItem>
+    <MudSelectItem Value="@("DNI")">DNI</MudSelectItem>
+    <MudSelectItem Value="@("AddressProof")">Comprobante de Domicilio</MudSelectItem>
+    <MudSelectItem Value="@("PreviousGrades")">Notas Previas</MudSelectItem>
+    <MudSelectItem Value="@("MedicalCertificate")">Certificado Médico</MudSelectItem>
+    <MudSelectItem Value="@("Photo")">Fotografía</MudSelectItem>
+</MudSelect>
+
+<MudButton 
+    Variant="Variant.Filled" 
+    Color="Color.Success" 
+    OnClick="UploadDocument"
+    Disabled="@(selectedFile == null || string.IsNullOrEmpty(documentType) || isUploading)"
+    FullWidth="true"
+    Class="mt-4">
+    @if (isUploading)
+    {
+        <MudProgressCircular Size="Size.Small" Indeterminate="true" />
+        <MudText Class="ml-2">Subiendo...</MudText>
+    }
+    else
+    {
+        <MudText>Subir Documento</MudText>
+    }
+</MudButton>
+
+@code {
+    [Parameter]
+    public Guid EnrollmentId { get; set; }
+
+    [Parameter]
+    public EventCallback OnDocumentUploaded { get; set; }
+
+    private IBrowserFile? selectedFile;
+    private string documentType = "";
+    private bool isUploading = false;
+
+    private void HandleFileSelected(IBrowserFile file)
+    {
+        selectedFile = file;
+        StateHasChanged();
+    }
+
+    private async Task UploadDocument()
+    {
+        if (selectedFile == null || string.IsNullOrEmpty(documentType))
+        {
+            Snackbar.Add("Seleccione un archivo y tipo de documento", Severity.Warning);
+            return;
+        }
+
+        isUploading = true;
+        try
+        {
+            var result = await DocumentService.UploadAsync(EnrollmentId, documentType, selectedFile);
+            
+            if (result != null)
+            {
+                Snackbar.Add("Documento subido exitosamente", Severity.Success);
+                await OnDocumentUploaded.InvokeAsync();
+                
+                // Limpiar
+                selectedFile = null;
+                documentType = "";
+            }
+            else
+            {
+                Snackbar.Add("Error al subir documento", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isUploading = false;
+        }
+    }
+
+    private string FormatFileSize(long bytes)
+    {
+        string[] sizes = { "B", "KB", "MB", "GB" };
+        double len = bytes;
+        int order = 0;
+        while (len >= 1024 && order < sizes.Length - 1)
+        {
+            order++;
+            len = len / 1024;
+        }
+        return $"{len:0.##} {sizes[order]}";
+    }
+}

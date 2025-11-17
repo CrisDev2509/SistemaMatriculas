@@ -1,0 +1,63 @@
+﻿@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IAuthService AuthService
+
+<MudNavMenu>
+    <AuthorizeView>
+        <Authorized>
+            <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Dashboard">
+                Dashboard
+            </MudNavLink>
+
+            <AuthorizeView Roles="Administrator">
+                <Authorized Context="AdminContext">
+                    <MudNavLink Href="/enrollments" Icon="@Icons.Material.Filled.School">
+                        Matrículas
+                    </MudNavLink>
+                    <MudNavLink Href="/enrollments/pending" Icon="@Icons.Material.Filled.PendingActions">
+                        Pendientes
+                    </MudNavLink>
+                    <MudNavLink Href="/students" Icon="@Icons.Material.Filled.People">
+                        Estudiantes
+                    </MudNavLink>
+                    <MudNavLink Href="/users" Icon="@Icons.Material.Filled.Person">
+                        Usuarios
+                    </MudNavLink>
+                </Authorized>
+            </AuthorizeView>
+
+            <AuthorizeView Roles="Representative">
+                <Authorized  Context="RepContext">
+                    <MudNavLink Href="/my-enrollments" Icon="@Icons.Material.Filled.School">
+                        Mis Matrículas
+                    </MudNavLink>
+                    <MudNavLink Href="/my-children" Icon="@Icons.Material.Filled.ChildCare">
+                        Mis Hijos
+                    </MudNavLink>
+                    <MudNavLink Href="/enrollments/create" Icon="@Icons.Material.Filled.Add">
+                        Nueva Matrícula
+                    </MudNavLink>
+                </Authorized>
+            </AuthorizeView>
+
+            <MudNavLink Href="/payments" Icon="@Icons.Material.Filled.Payment">
+                Pagos
+            </MudNavLink>
+            
+            <MudNavLink Icon="@Icons.Material.Filled.Logout"
+                        OnClick="@HandleLogout">
+                Cerrar sesión
+            </MudNavLink>
+            
+        </Authorized>
+    </AuthorizeView>
+</MudNavMenu>
+
+@code {
+
+    private async Task HandleLogout()
+    {
+        await AuthService.LogoutAsync();
+        Navigation.NavigateTo("/login", forceLoad: true);
+    }
+}

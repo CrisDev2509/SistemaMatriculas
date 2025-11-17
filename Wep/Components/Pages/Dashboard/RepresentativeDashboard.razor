@@ -1,0 +1,145 @@
+﻿@using Wep.Models.Enrollment
+@rendermode InteractiveServer
+@inject IEnrollmentService EnrollmentService
+@inject IAuthService AuthService
+@inject ISnackbar Snackbar
+
+<PageTitle>Dashboard - Representante</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Mis Matrículas</MudText>
+
+@if (isLoading)
+{
+    <MudProgressCircular Indeterminate="true" />
+}
+else
+{
+    <MudGrid>
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Elevation="3">
+                <MudCardContent>
+                    <MudText Typo="Typo.h3" Color="Color.Primary">@enrollments.Count</MudText>
+                    <MudText Typo="Typo.body1">Total Matrículas</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Elevation="3">
+                <MudCardContent>
+                    <MudText Typo="Typo.h3" Color="Color.Warning">
+                        @enrollments.Count(e => e.EnrollmentState == "UnderReview")
+                    </MudText>
+                    <MudText Typo="Typo.body1">En Revisión</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Elevation="3">
+                <MudCardContent>
+                    <MudText Typo="Typo.h3" Color="Color.Success">
+                        @enrollments.Count(e => e.EnrollmentState == "Approved")
+                    </MudText>
+                    <MudText Typo="Typo.body1">Aprobadas</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Class="pa-4 mt-4" Elevation="3">
+        <MudText Typo="Typo.h6" Class="mb-4">Últimas Matrículas</MudText>
+        <MudTable Items="@enrollments" Hover="true" Striped="true">
+            <HeaderContent>
+                <MudTh>Fecha</MudTh>
+                <MudTh>Grado</MudTh>
+                <MudTh>Sección</MudTh>
+                <MudTh>Estado</MudTh>
+                <MudTh>Acciones</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd>@context.EnrollmentDate.ToShortDateString()</MudTd>
+                <MudTd>@context.Grade</MudTd>
+                <MudTd>@context.Section</MudTd>
+                <MudTd>
+                    <MudChip T="string" Color="@GetStateColor(context.EnrollmentState)" Size="Size.Small">
+                        @GetStateText(context.EnrollmentState)
+                    </MudChip>
+                </MudTd>
+                <MudTd>
+                    <MudButton 
+                        Variant="Variant.Filled" 
+                        Color="Color.Primary" 
+                        Size="Size.Small"
+                        Href="@($"/enrollments/{context.Id}")">
+                        Ver Detalle
+                    </MudButton>
+                </MudTd>
+            </RowTemplate>
+        </MudTable>
+    </MudPaper>
+
+    <MudButton 
+        Variant="Variant.Filled" 
+        Color="Color.Primary" 
+        StartIcon="@Icons.Material.Filled.Add"
+        Class="mt-4"
+        Href="/enrollments/create">
+        Nueva Matrícula
+    </MudButton>
+}
+
+@code {
+    private List<EnrollmentDto> enrollments = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadEnrollments();
+    }
+
+    private async Task LoadEnrollments()
+    {
+        isLoading = true;
+        try
+        {
+            var authState = await AuthService.GetAuthStateAsync();
+            if (authState != null && Guid.TryParse(authState.UserId, out var userId))
+            {
+                enrollments = await EnrollmentService.GetByRepresentativeAsync(userId);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+    
+    private Color GetStateColor(string state)
+    {
+        return state switch
+        {
+            "Pending" => Color.Default,
+            "UnderReview" => Color.Warning,
+            "Approved" => Color.Success,
+            "Rejected" => Color.Error,
+            _ => Color.Default
+        };
+    }
+
+    private string GetStateText(string state)
+    {
+        return state switch
+        {
+            "Pending" => "Pendiente",
+            "UnderReview" => "En Revisión",
+            "Approved" => "Aprobada",
+            "Rejected" => "Rechazada",
+            _ => state
+        };
+    }
+}

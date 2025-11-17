@@ -1,0 +1,128 @@
+@page "/enrollments"
+@using Wep.Models.Enrollment
+@rendermode InteractiveServer
+@inject IEnrollmentService EnrollmentService
+@inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>Matrículas</PageTitle>
+
+<AuthorizeView Roles="Administrator">
+    <Authorized>
+        <MudText Typo="Typo.h4" Class="mb-4">Todas las Matrículas</MudText>
+
+        <MudPaper Class="pa-4 mb-4" Elevation="3">
+            <MudGrid>
+                <MudItem xs="12" md="4">
+                    <MudSelect @bind-Value="filterState" Label="Estado" Variant="Variant.Outlined">
+                        <MudSelectItem Value="@("")">Todos</MudSelectItem>
+                        <MudSelectItem Value="@("Pending")">Pendiente</MudSelectItem>
+                        <MudSelectItem Value="@("UnderReview")">En Revisión</MudSelectItem>
+                        <MudSelectItem Value="@("Approved")">Aprobada</MudSelectItem>
+                        <MudSelectItem Value="@("Rejected")">Rechazada</MudSelectItem>
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <MudSelect @bind-Value="filterGrade" Label="Grado" Variant="Variant.Outlined">
+                        <MudSelectItem Value="@("")">Todos</MudSelectItem>
+                        <MudSelectItem Value="@("First")">Primero</MudSelectItem>
+                        <MudSelectItem Value="@("Second")">Segundo</MudSelectItem>
+                        <MudSelectItem Value="@("Third")">Tercero</MudSelectItem>
+                        <MudSelectItem Value="@("Fourth")">Cuarto</MudSelectItem>
+                        <MudSelectItem Value="@("Fifth")">Quinto</MudSelectItem>
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <MudButton 
+                        Variant="Variant.Filled" 
+                        Color="Color.Primary" 
+                        OnClick="ApplyFilters"
+                        FullWidth="true">
+                        Aplicar Filtros
+                    </MudButton>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+
+        @if (isLoading)
+        {
+            <LoadingSpinner />
+        }
+        else if (filteredEnrollments.Any())
+        {
+            <DataTable Items="@filteredEnrollments" />
+        }
+        else
+        {
+            <MudAlert Severity="Severity.Info">No se encontraron matrículas</MudAlert>
+        }
+    </Authorized>
+    <NotAuthorized>
+        <MudAlert Severity="Severity.Error">No tienes permisos para acceder a esta página</MudAlert>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private List<EnrollmentDto> enrollments = new();
+    private List<EnrollmentDto> filteredEnrollments = new();
+    private bool isLoading = true;
+    private string filterState = "";
+    private string filterGrade = "";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            if (authState.User.Identity?.IsAuthenticated != true)
+            {
+                Navigation.NavigateTo("/login", forceLoad: true);
+            }
+            else if (!authState.User.IsInRole("Administrator"))
+            {
+                Navigation.NavigateTo("/", forceLoad: true);
+            }
+            else
+            {
+                await LoadEnrollments();
+                StateHasChanged();
+            }
+        }
+    }
+
+    private async Task LoadEnrollments()
+    {
+        isLoading = true;
+        try
+        {
+            enrollments = await EnrollmentService.GetAllAsync();
+            filteredEnrollments = enrollments;
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void ApplyFilters()
+    {
+        filteredEnrollments = enrollments;
+
+        if (!string.IsNullOrEmpty(filterState))
+        {
+            filteredEnrollments = filteredEnrollments.Where(e => e.EnrollmentState == filterState).ToList();
+        }
+
+        if (!string.IsNullOrEmpty(filterGrade))
+        {
+            filteredEnrollments = filteredEnrollments.Where(e => e.Grade == filterGrade).ToList();
+        }
+
+        Snackbar.Add($"Filtros aplicados. {filteredEnrollments.Count} resultados", Severity.Info);
+    }
+}

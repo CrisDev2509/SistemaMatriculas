@@ -1,0 +1,138 @@
+2025-11-13 01:17:42.377 -05:00 [INF] Application is shutting down...
+2025-11-13 17:19:06.347 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 17:19:06.858 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-13 17:19:06.874 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 17:19:06.878 -05:00 [INF] Hosting environment: Development
+2025-11-13 17:19:06.881 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 17:20:27.650 -05:00 [INF] Application is shutting down...
+2025-11-13 17:22:17.669 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 17:22:17.863 -05:00 [INF] Now listening on: http://localhost:5141
+2025-11-13 17:22:17.867 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 17:22:17.869 -05:00 [INF] Hosting environment: Development
+2025-11-13 17:22:17.870 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 17:23:48.577 -05:00 [INF] Application is shutting down...
+2025-11-13 17:28:26.142 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 17:30:25.244 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 17:30:25.654 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 17:30:25.660 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 17:30:25.662 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 17:30:25.665 -05:00 [INF] Hosting environment: Development
+2025-11-13 17:30:25.667 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 17:30:53.059 -05:00 [INF] Incoming request: POST /api/Auth/login from ::1
+2025-11-13 17:30:53.169 -05:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2025-11-13 17:30:53.261 -05:00 [INF] Handling LoginCommand
+2025-11-13 17:30:53.976 -05:00 [INF] Handled LoginCommand in 712ms
+2025-11-13 17:30:54.029 -05:00 [INF] Completed request: POST /api/Auth/login - Status: 200 - Duration: 980.8145ms
+2025-11-13 17:34:39.317 -05:00 [INF] Application is shutting down...
+2025-11-13 17:35:13.429 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 17:35:13.662 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 17:35:13.666 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 17:35:13.668 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 17:35:13.669 -05:00 [INF] Hosting environment: Development
+2025-11-13 17:35:13.671 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 17:35:28.258 -05:00 [INF] Incoming request: POST /api/Auth/login from ::1
+2025-11-13 17:35:28.345 -05:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2025-11-13 17:35:28.431 -05:00 [INF] Handling LoginCommand
+2025-11-13 17:35:29.106 -05:00 [INF] Handled LoginCommand in 672ms
+2025-11-13 17:35:29.161 -05:00 [INF] Completed request: POST /api/Auth/login - Status: 200 - Duration: 914.2948ms
+2025-11-13 17:39:40.900 -05:00 [INF] Application is shutting down...
+2025-11-13 17:42:30.963 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 17:42:31.255 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 17:42:31.260 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 17:42:31.263 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 17:42:31.266 -05:00 [INF] Hosting environment: Development
+2025-11-13 17:42:31.268 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 17:43:07.699 -05:00 [INF] Incoming request: POST /api/Auth/login from ::1
+2025-11-13 17:43:07.950 -05:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2025-11-13 17:43:08.199 -05:00 [INF] Handling LoginCommand
+2025-11-13 17:43:09.143 -05:00 [INF] Handled LoginCommand in 941ms
+2025-11-13 17:43:09.207 -05:00 [INF] Completed request: POST /api/Auth/login - Status: 200 - Duration: 1537.7387ms
+2025-11-13 17:43:54.204 -05:00 [INF] Incoming request: POST /api/Auth/login from ::1
+2025-11-13 17:43:54.213 -05:00 [INF] Handling LoginCommand
+2025-11-13 17:43:54.317 -05:00 [INF] Handled LoginCommand in 102ms
+2025-11-13 17:43:54.322 -05:00 [INF] Completed request: POST /api/Auth/login - Status: 200 - Duration: 118.3463ms
+2025-11-13 17:46:16.639 -05:00 [INF] Application is shutting down...
+2025-11-13 17:48:00.271 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 17:48:00.572 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 17:48:00.579 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 17:48:00.582 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 17:48:00.584 -05:00 [INF] Hosting environment: Development
+2025-11-13 17:48:00.586 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 17:48:13.366 -05:00 [INF] Incoming request: POST /Auth/login from ::1
+2025-11-13 17:48:13.420 -05:00 [INF] Completed request: POST /Auth/login - Status: 404 - Duration: 67.4431ms
+2025-11-13 17:54:26.943 -05:00 [INF] Application is shutting down...
+2025-11-13 17:57:05.709 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 17:57:06.011 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 17:57:06.017 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 17:57:06.019 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 17:57:06.022 -05:00 [INF] Hosting environment: Development
+2025-11-13 17:57:06.024 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 17:57:32.110 -05:00 [INF] Incoming request: POST /Auth/login from ::1
+2025-11-13 17:57:32.164 -05:00 [INF] Completed request: POST /Auth/login - Status: 404 - Duration: 65.5274ms
+2025-11-13 17:57:57.473 -05:00 [INF] Incoming request: POST /Auth/login from ::1
+2025-11-13 17:57:57.477 -05:00 [INF] Completed request: POST /Auth/login - Status: 404 - Duration: 4.3334ms
+2025-11-13 17:57:59.166 -05:00 [INF] Incoming request: POST /Auth/login from ::1
+2025-11-13 17:57:59.174 -05:00 [INF] Completed request: POST /Auth/login - Status: 404 - Duration: 7.3199ms
+2025-11-13 17:59:28.841 -05:00 [INF] Application is shutting down...
+2025-11-13 17:59:49.824 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 17:59:50.143 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 17:59:50.157 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 17:59:50.161 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 17:59:50.164 -05:00 [INF] Hosting environment: Development
+2025-11-13 17:59:50.166 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 17:59:59.598 -05:00 [INF] Incoming request: POST /Auth/login from ::1
+2025-11-13 17:59:59.652 -05:00 [INF] Completed request: POST /Auth/login - Status: 404 - Duration: 64.846ms
+2025-11-13 18:02:43.008 -05:00 [INF] Incoming request: GET /swagger/index.html from ::1
+2025-11-13 18:02:43.115 -05:00 [INF] Completed request: GET /swagger/index.html - Status: 200 - Duration: 107.0858ms
+2025-11-13 18:02:43.164 -05:00 [INF] Incoming request: GET /swagger/swagger-ui.css from ::1
+2025-11-13 18:02:43.165 -05:00 [INF] Incoming request: GET /swagger/swagger-ui-bundle.js from ::1
+2025-11-13 18:02:43.167 -05:00 [INF] Incoming request: GET /swagger/swagger-ui-standalone-preset.js from ::1
+2025-11-13 18:02:43.195 -05:00 [INF] Completed request: GET /swagger/swagger-ui-standalone-preset.js - Status: 200 - Duration: 28.4132ms
+2025-11-13 18:02:43.195 -05:00 [INF] Completed request: GET /swagger/swagger-ui.css - Status: 200 - Duration: 30.6145ms
+2025-11-13 18:02:43.247 -05:00 [INF] Completed request: GET /swagger/swagger-ui-bundle.js - Status: 200 - Duration: 82.6391ms
+2025-11-13 18:02:43.532 -05:00 [INF] Incoming request: GET /swagger/v1/swagger.json from ::1
+2025-11-13 18:02:43.568 -05:00 [INF] Incoming request: GET /swagger/favicon-32x32.png from ::1
+2025-11-13 18:02:43.571 -05:00 [INF] Completed request: GET /swagger/favicon-32x32.png - Status: 200 - Duration: 3.406ms
+2025-11-13 18:02:43.732 -05:00 [INF] Completed request: GET /swagger/v1/swagger.json - Status: 200 - Duration: 200.0312ms
+2025-11-13 18:04:52.740 -05:00 [INF] Incoming request: POST /api/Auth/login from ::1
+2025-11-13 18:04:52.844 -05:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2025-11-13 18:04:52.904 -05:00 [INF] Handling LoginCommand
+2025-11-13 18:04:53.589 -05:00 [INF] Handled LoginCommand in 682ms
+2025-11-13 18:04:53.628 -05:00 [INF] Completed request: POST /api/Auth/login - Status: 200 - Duration: 888.1825ms
+2025-11-13 18:09:18.249 -05:00 [INF] Application is shutting down...
+2025-11-13 18:12:35.011 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 18:12:35.518 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 18:12:35.570 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 18:12:35.574 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 18:12:35.579 -05:00 [INF] Hosting environment: Development
+2025-11-13 18:12:35.582 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 18:13:02.578 -05:00 [INF] Incoming request: POST /Auth/login from ::1
+2025-11-13 18:13:02.695 -05:00 [INF] Completed request: POST /Auth/login - Status: 404 - Duration: 128.3307ms
+2025-11-13 18:21:52.963 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 18:21:53.258 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 18:21:53.262 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 18:21:53.263 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 18:21:53.265 -05:00 [INF] Hosting environment: Development
+2025-11-13 18:21:53.266 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 18:22:12.312 -05:00 [INF] Incoming request: POST /Auth/login from ::1
+2025-11-13 18:22:12.398 -05:00 [INF] Completed request: POST /Auth/login - Status: 404 - Duration: 97.9354ms
+2025-11-13 18:27:48.067 -05:00 [INF] Application is shutting down...
+2025-11-13 18:28:57.941 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 18:28:58.169 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 18:28:58.173 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 18:28:58.175 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 18:28:58.176 -05:00 [INF] Hosting environment: Development
+2025-11-13 18:28:58.179 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 18:29:09.937 -05:00 [INF] Incoming request: POST /api/Auth/login from ::1
+2025-11-13 18:29:10.014 -05:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2025-11-13 18:29:10.107 -05:00 [INF] Handling LoginCommand
+2025-11-13 18:29:11.033 -05:00 [INF] Handled LoginCommand in 923ms
+2025-11-13 18:29:11.093 -05:00 [INF] Completed request: POST /api/Auth/login - Status: 200 - Duration: 1165.4984ms
+2025-11-13 20:49:47.680 -05:00 [INF] Application is shutting down...
+2025-11-13 21:54:54.441 -05:00 [INF] La base de datos ya contiene datos. No se ejecutará el seed.
+2025-11-13 21:54:54.745 -05:00 [INF] Now listening on: https://localhost:5001
+2025-11-13 21:54:54.749 -05:00 [INF] Now listening on: http://localhost:5000
+2025-11-13 21:54:54.751 -05:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-13 21:54:54.753 -05:00 [INF] Hosting environment: Development
+2025-11-13 21:54:54.754 -05:00 [INF] Content root path: C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\WebApi
+2025-11-13 21:58:50.127 -05:00 [INF] Application is shutting down...

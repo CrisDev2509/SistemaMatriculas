@@ -1,0 +1,89 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthStateProvider
+@using System.Security.Claims
+@using Wep.Components.Pages.Dashboard
+
+<PageTitle>Dashboard</PageTitle>
+
+@if (_isLoading)
+{
+    <MudContainer Class="d-flex justify-center align-center" Style="min-height: 50vh;">
+        <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
+        <MudText Class="ml-4">Cargando...</MudText>
+    </MudContainer>
+}
+else
+{
+    <AuthorizeView>
+        <Authorized>
+            <MudText Typo="Typo.body2" Class="mb-2">Bienvenido: @context.User.Identity?.Name</MudText>
+            <MudText Typo="Typo.caption" Class="mb-4">Rol: @GetUserRole(context.User)</MudText>
+            
+            <AuthorizeView Roles="Administrator">
+                <Authorized Context="adminContext">
+                    <AdminDashboard />
+                </Authorized>
+            </AuthorizeView>
+
+            <AuthorizeView Roles="Representative">
+                <Authorized Context="repContext">
+                    <RepresentativeDashboard />
+                </Authorized>
+            </AuthorizeView>
+        </Authorized>
+        <NotAuthorized>
+            <MudContainer Class="d-flex justify-center align-center" Style="min-height: 50vh;">
+                <MudText>No autorizado - Redirigiendo...</MudText>
+            </MudContainer>
+        </NotAuthorized>
+    </AuthorizeView>
+}
+
+@code {
+    private bool _isLoading = true;
+    private bool _disposed;
+
+    protected override Task OnInitializedAsync()
+    {
+        Console.WriteLine("Home: OnInitializedAsync");
+        return Task.CompletedTask;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            Console.WriteLine("Home: OnAfterRenderAsync - firstRender");
+            
+            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            var isAuthenticated = authState.User.Identity?.IsAuthenticated ?? false;
+            
+            Console.WriteLine($"Home: IsAuthenticated = {isAuthenticated}");
+            
+            if (!isAuthenticated)
+            {
+                Console.WriteLine("Home: Redirigiendo a login...");
+                Navigation.NavigateTo("/login", forceLoad: true);
+            }
+            else
+            {
+                Console.WriteLine($"Home: Usuario autenticado como {authState.User.Identity?.Name}");
+                _isLoading = false;
+                StateHasChanged();
+            }
+        }
+    }
+    
+    public void Dispose()
+    {
+        _disposed = true;
+    }
+
+    private string GetUserRole(ClaimsPrincipal user)
+    {
+        var roleClaim = user.FindFirst(c => c.Type.Contains("role"));
+        return roleClaim?.Value ?? "Sin rol";
+    }
+}

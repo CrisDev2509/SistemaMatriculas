@@ -1,0 +1,173 @@
+@page "/documents/enrollment/{EnrollmentId:guid}"
+@using Application.Common.Interfaces
+@using Wep.Models.Document
+@rendermode InteractiveServer
+@inject IDocumentService DocumentService
+@inject IFileStorageService FileStorageService
+@inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>Documentos</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Documentos de la Matrícula</MudText>
+
+<MudButton 
+    Variant="Variant.Filled" 
+    Color="Color.Primary" 
+    StartIcon="@Icons.Material.Filled.ArrowBack"
+    Href="@($"/enrollments/{EnrollmentId}")"
+    Class="mb-4">
+    Volver a Matrícula
+</MudButton>
+
+<AuthorizeView Roles="Representative,Administrator">
+    <Authorized>
+        <MudButton 
+            Variant="Variant.Filled" 
+            Color="Color.Success" 
+            StartIcon="@Icons.Material.Filled.Upload"
+            OnClick="OpenUploadDialog"
+            Class="mb-4 ml-2">
+            Subir Documento
+        </MudButton>
+    </Authorized>
+</AuthorizeView>
+
+@if (isLoading)
+{
+    <LoadingSpinner />
+}
+else if (documents.Any())
+{
+    <MudTable Items="@documents" Hover="true" Striped="true" Dense="true">
+        <HeaderContent>
+            <MudTh>Nombre</MudTh>
+            <MudTh>Tipo</MudTh>
+            <MudTh>Extensión</MudTh>
+            <MudTh>Fecha</MudTh>
+            <MudTh>Acciones</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Nombre">@context.Name</MudTd>
+            <MudTd DataLabel="Tipo">@GetDocumentTypeName(context.Type)</MudTd>
+            <MudTd DataLabel="Extensión">@context.Extension</MudTd>
+            <MudTd DataLabel="Fecha">@context.Created.ToShortDateString()</MudTd>
+            <MudTd>
+                <MudButtonGroup Variant="Variant.Outlined" Size="Size.Small">
+                    <MudButton 
+                        Color="Color.Primary"
+                        StartIcon="@Icons.Material.Filled.Download"
+                        Href="@context.Url"
+                        Target="_blank">
+                        Descargar
+                    </MudButton>
+                    <AuthorizeView Roles="Representative,Administrator">
+                        <Authorized>
+                            <MudButton 
+                                Color="Color.Error"
+                                StartIcon="@Icons.Material.Filled.Delete"
+                                OnClick="@(() => DeleteDocument(context.Id))">
+                                Eliminar
+                            </MudButton>
+                        </Authorized>
+                    </AuthorizeView>
+                </MudButtonGroup>
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+}
+else
+{
+    <MudAlert Severity="Severity.Info">No hay documentos adjuntos a esta matrícula</MudAlert>
+}
+
+<MudDialog @bind-IsVisible="showUploadDialog" Options="dialogOptions">
+    <TitleContent>
+        <MudText Typo="Typo.h6">Subir Documento</MudText>
+    </TitleContent>
+    <DialogContent>
+        <DocumentUpload EnrollmentId="@EnrollmentId" OnDocumentUploaded="HandleDocumentUploaded" />
+    </DialogContent>
+</MudDialog>
+
+@code {
+    [Parameter]
+    public Guid EnrollmentId { get; set; }
+
+    private List<DocumentDto> documents = new();
+    private bool isLoading = true;
+    private bool showUploadDialog = false;
+    private DialogOptions dialogOptions = new() { MaxWidth = MaxWidth.Medium, FullWidth = true };
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            if (authState.User.Identity?.IsAuthenticated != true)
+            {
+                Navigation.NavigateTo("/login", forceLoad: true);
+            }
+            else
+            {
+                await LoadDocuments();
+                StateHasChanged();
+            }
+        }
+    }
+
+    private async Task LoadDocuments()
+    {
+        isLoading = true;
+        try
+        {
+            documents = await DocumentService.GetDocumentsByEnrollmentAsync(EnrollmentId);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void OpenUploadDialog()
+    {
+        showUploadDialog = true;
+    }
+
+    private async Task HandleDocumentUploaded()
+    {
+        showUploadDialog = false;
+        await LoadDocuments();
+        Snackbar.Add("Documento subido exitosamente", Severity.Success);
+    }
+
+    private async Task DeleteDocument(Guid id)
+    {
+        var result = await DocumentService.DeleteDocumentAsync(id);
+        if (result)
+        {
+            Snackbar.Add("Documento eliminado", Severity.Success);
+            await LoadDocuments();
+        }
+        else
+        {
+            Snackbar.Add("Error al eliminar documento", Severity.Error);
+        }
+    }
+
+    private string GetDocumentTypeName(string type) => type switch
+    {
+        "BirthCertificate" => "Acta de Nacimiento",
+        "DNI" => "DNI",
+        "AddressProof" => "Comprobante de Domicilio",
+        "PreviousGrades" => "Notas Previas",
+        "MedicalCertificate" => "Certificado Médico",
+        "Photo" => "Fotografía",
+        _ => type
+    };
+}

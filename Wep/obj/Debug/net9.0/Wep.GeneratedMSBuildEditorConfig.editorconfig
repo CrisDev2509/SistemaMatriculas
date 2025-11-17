@@ -1,0 +1,124 @@
+is_global = true
+build_property.MudDebugAnalyzer = 
+build_property.MudAllowedAttributePattern = 
+build_property.MudAllowedAttributeList = 
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Wep
+build_property.RootNamespace = Wep
+build_property.ProjectDir = C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Wep\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\llano\Documents\Proyectos programacion\CSharp\Web\SistemaMatriculas\Wep
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Auth/Login.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBdXRoXExvZ2luLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Dashboard/AdminDashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEYXNoYm9hcmRcQWRtaW5EYXNoYm9hcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Dashboard/RepresentativeDashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEYXNoYm9hcmRcUmVwcmVzZW50YXRpdmVEYXNoYm9hcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Documents/DocumentList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEb2N1bWVudHNcRG9jdW1lbnRMaXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Documents/DocumentUpload.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xEb2N1bWVudHNcRG9jdW1lbnRVcGxvYWQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Enrollments/EnrollmentCreate.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFbnJvbGxtZW50c1xFbnJvbGxtZW50Q3JlYXRlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Enrollments/EnrollmentDetail.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFbnJvbGxtZW50c1xFbnJvbGxtZW50RGV0YWlsLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Enrollments/EnrollmentList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFbnJvbGxtZW50c1xFbnJvbGxtZW50TGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Enrollments/EnrollmentPending.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFbnJvbGxtZW50c1xFbnJvbGxtZW50UGVuZGluZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Enrollments/EnrollmentReview.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFbnJvbGxtZW50c1xFbnJvbGxtZW50UmV2aWV3LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Payments/PaymentList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQYXltZW50c1xQYXltZW50TGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Payments/PaymentRegister.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xQYXltZW50c1xQYXltZW50UmVnaXN0ZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Students/StudentDetail.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50c1xTdHVkZW50RGV0YWlsLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Pages/Students/StudentList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVkZW50c1xTdHVkZW50TGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Shared/ConfirmDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcQ29uZmlybURpYWxvZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Shared/DataTable.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcRGF0YVRhYmxlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Shared/ErrorBoundary.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcRXJyb3JCb3VuZGFyeS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Shared/LoadingSpinner.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcTG9hZGluZ1NwaW5uZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Routes.razor]
+build_metadata.AdditionalFiles.TargetPath = Um91dGVzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Layout/EmptyLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcRW1wdHlMYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-u6n1qdctnu
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTWFpbkxheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-mr4gic8xu4
+
+[C:/Users/llano/Documents/Proyectos programacion/CSharp/Web/SistemaMatriculas/Wep/Components/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTmF2TWVudS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-p7ey94mls1

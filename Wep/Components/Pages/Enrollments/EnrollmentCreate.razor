@@ -1,0 +1,185 @@
+@page "/enrollments/create"
+@rendermode InteractiveServer
+@inject IEnrollmentService EnrollmentService
+@inject IUserService UserService
+@inject IAuthService AuthService
+@inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+
+<PageTitle>Nueva Matrícula</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Crear Nueva Matrícula</MudText>
+
+<MudPaper Class="pa-4" Elevation="3">
+    <EditForm Model="@model" OnValidSubmit="@HandleSubmit">
+        <DataAnnotationsValidator />
+
+        <MudGrid>
+            <MudItem xs="12" md="6">
+                <MudSelect 
+                    @bind-Value="model.ChildId" 
+                    Label="Estudiante" 
+                    Variant="Variant.Outlined"
+                    Required="true">
+                    <MudSelectItem Value="@Guid.Empty" Disabled="true">Seleccione un estudiante</MudSelectItem>
+                    @foreach (var student in students)
+                    {
+                        <MudSelectItem Value="@student.Id">@student.FullName - @student.Dni</MudSelectItem>
+                    }
+                </MudSelect>
+            </MudItem>
+
+            <MudItem xs="12" md="6">
+                <MudSelect 
+                    @bind-Value="model.EnrollmentType" 
+                    Label="Tipo de Matrícula" 
+                    Variant="Variant.Outlined"
+                    Required="true">
+                    <MudSelectItem Value="@("New")">Nueva</MudSelectItem>
+                    <MudSelectItem Value="@("Transfer")">Traslado</MudSelectItem>
+                    <MudSelectItem Value="@("Renewal")">Renovación</MudSelectItem>
+                </MudSelect>
+            </MudItem>
+
+            <MudItem xs="12" md="6">
+                <MudSelect 
+                    @bind-Value="model.Grade" 
+                    Label="Grado" 
+                    Variant="Variant.Outlined"
+                    Required="true">
+                    <MudSelectItem Value="@("")" Disabled="true">Seleccione un grado</MudSelectItem>
+                    <MudSelectItem Value="@("First")">Primero</MudSelectItem>
+                    <MudSelectItem Value="@("Second")">Segundo</MudSelectItem>
+                    <MudSelectItem Value="@("Third")">Tercero</MudSelectItem>
+                    <MudSelectItem Value="@("Fourth")">Cuarto</MudSelectItem>
+                    <MudSelectItem Value="@("Fifth")">Quinto</MudSelectItem>
+                </MudSelect>
+            </MudItem>
+
+            <MudItem xs="12" md="6">
+                <MudSelect 
+                    @bind-Value="model.Section" 
+                    Label="Sección" 
+                    Variant="Variant.Outlined"
+                    Required="true">
+                    <MudSelectItem Value="@("")" Disabled="true">Seleccione una sección</MudSelectItem>
+                    <MudSelectItem Value="@("A")">A</MudSelectItem>
+                    <MudSelectItem Value="@("B")">B</MudSelectItem>
+                    <MudSelectItem Value="@("C")">C</MudSelectItem>
+                </MudSelect>
+            </MudItem>
+
+            <MudItem xs="12">
+                <MudButton 
+                    ButtonType="ButtonType.Submit"
+                    Variant="Variant.Filled" 
+                    Color="Color.Primary"
+                    Disabled="@isSubmitting"
+                    FullWidth="true"
+                    Size="Size.Large">
+                    @if (isSubmitting)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" />
+                        <MudText Class="ml-2">Creando matrícula...</MudText>
+                    }
+                    else
+                    {
+                        <MudText>Crear Matrícula</MudText>
+                    }
+                </MudButton>
+            </MudItem>
+
+            <MudItem xs="12">
+                <MudButton 
+                    Variant="Variant.Text" 
+                    Color="Color.Default"
+                    OnClick="@(() => Navigation.NavigateTo("/"))"
+                    FullWidth="true">
+                    Cancelar
+                </MudButton>
+            </MudItem>
+        </MudGrid>
+    </EditForm>
+</MudPaper>
+
+@code {
+    private CreateEnrollmentModel model = new();
+    private List<UserDto> students = new();
+    private bool isSubmitting = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStudents();
+        await SetRepresentative();
+    }
+
+    private async Task LoadStudents()
+    {
+        try
+        {
+            var authState = await AuthService.GetAuthStateAsync();
+            if (authState != null && authState.Role == "Representative")
+            {
+                // Si es representante, cargar solo sus hijos
+                var user = await UserService.GetByIdAsync(Guid.Parse(authState.UserId));
+                students = user?.Children?.ToList() ?? new List<UserDto>();
+            }
+            else
+            {
+                // Si es admin, cargar todos los estudiantes
+                students = await UserService.GetStudentsAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error al cargar estudiantes: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task SetRepresentative()
+    {
+        var authState = await AuthService.GetAuthStateAsync();
+        if (authState != null)
+        {
+            model.RepresentativeId = Guid.Parse(authState.UserId);
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        if (model.ChildId == Guid.Empty)
+        {
+            Snackbar.Add("Debe seleccionar un estudiante", Severity.Warning);
+            return;
+        }
+
+        if (string.IsNullOrEmpty(model.Grade) || string.IsNullOrEmpty(model.Section))
+        {
+            Snackbar.Add("Complete todos los campos", Severity.Warning);
+            return;
+        }
+
+        isSubmitting = true;
+        try
+        {
+            var result = await EnrollmentService.CreateAsync(model);
+            if (result != null)
+            {
+                Snackbar.Add("Matrícula creada exitosamente", Severity.Success);
+                Navigation.NavigateTo($"/enrollments/{result.Id}");
+            }
+            else
+            {
+                Snackbar.Add("Error al crear la matrícula", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+}
